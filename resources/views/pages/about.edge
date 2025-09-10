@@ -1,0 +1,53 @@
+@component('layouts/app')
+
+  @slot('title')
+    Tentang Kami - TodoApp
+  @endslot
+  
+  @slot('main')
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+        Tentang TodoApp
+      </h1>
+
+      <div class="bg-white p-6 rounded-lg shadow mb-6">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">
+          Apa itu TodoApp?
+        </h2>
+        <p class="text-gray-600 mb-4">
+          TodoApp adalah aplikasi manajemen tugas yang dirancang untuk membantu Anda mengorganisir kehidupan sehari-hari. 
+            Dengan antarmuka yang intuitif dan fitur yang powerful, Anda dapat dengan mudah membuat, mengelola, dan menyelesaikan tugas-tugas Anda.
+        </p>
+        <p class="text-gray-600">
+          Dibangun dengan teknologi modern seperti AdonisJS, MySQL, dan Tailwind CSS, TodoApp menawarkan pengalaman pengguna yang cepat, aman, dan responsif.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">
+          Fitur Utama
+        </h2>
+        <ul class="list-disc list-inside text-gray-600 space-y-2">
+          <li>
+            Buat dan kelola tugas dengan mudah
+          </li>
+          <li>
+            Atur prioritas tugas
+          </li>
+          <li>
+            Tandai tugas sebagai selesai
+          </li>
+          <li>
+            Antarmuka responsif yang bekerja di semua perangkat
+          </li>
+          <li>
+            Autentikasi pengguna yang aman
+          </li>
+          <li>
+            Data tersimpan dengan aman di database MySQL
+          </li>
+        </ul>
+      </div>
+    </div>
+  @endslot
+@endcomponent

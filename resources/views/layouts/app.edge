@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      @if ($slots.title)
+        {{{ await $slots.title() }}}
+      @else
+        TodoApp - Kelola Tugas Anda
+      @endif
+    </title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com">
+
+    </script>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      .todo-card {
+        transition: all 0.3s ease;
+      }
+      
+      .todo-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+      
+      .completed {
+        text-decoration: line-through;
+        opacity: 0.7;
+      }
+    </style>
+
+    @if ($slots.styles)
+      {{{ await $slots.styles() }}}
+    @endif
+  </head>
+  <body class="bg-gray-50 min-h-screen flex flex-col">
+    <!-- Navbar -->
+    @include('components/navbar')
+
+    <!-- Flash Messages -->
+    @if(flashMessages.has('success'))
+      <div class="container mx-auto px-4 mt-4">
+        <div
+          class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative"
+          role="alert"
+        >
+          <span class="block sm:inline">{{ flashMessages.get('success') }}</span>
+        </div>
+      </div>
+    @endif
+        
+    @if(flashMessages.has('error'))
+      <div class="container mx-auto px-4 mt-4">
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+          <span class="block sm:inline">{{ flashMessages.get('error') }}</span>
+        </div>
+      </div>
+    @endif
+        
+    @if(flashMessages.has('errors'))
+      <div class="container mx-auto px-4 mt-4">
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+          <ul class="list-disc list-inside">
+            @each(error in flashMessages.get('errors'))
+              <li>
+                {{ error }}
+              </li>
+            @endeach
+          </ul>
+        </div>
+      </div>
+    @endif
+        
+    <!-- Main Content -->
+    <main class="container mx-auto p-4 flex-1 mt-4">
+      @if ($slots.main)
+        {{{ await $slots.main() }}}
+      @endif
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white p-6 text-center mt-8">
+      <div class="container mx-auto">
+        <p class="text-sm text-gray-400">
+          &copy; 2023 TodoApp. Dibuat dengan ❤️ menggunakan AdonisJS.
+        </p>
+      </div>
+    </footer>
+
+    @if ($slots.scripts)
+      {{{ await $slots.scripts() }}}
+    @endif
+  </body>
+</html>

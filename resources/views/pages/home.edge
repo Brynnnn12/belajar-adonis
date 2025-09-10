@@ -1,0 +1,120 @@
+@component('layouts/app')
+
+  @slot('title')
+    Home - TodoApp
+  @endslot
+  
+  @slot('main')
+    <section class="hero bg-gradient-to-r from-blue-600 to-blue-800 text-white p-8 rounded-lg mb-8 shadow-lg">
+      <h2 class="text-3xl md:text-4xl font-semibold mb-4">
+        Kelola Tugas Anda dengan Mudah
+      </h2>
+      <p class="text-lg mb-6 max-w-2xl">
+        TodoApp membantu Anda mengorganisir kehidupan sehari-hari. Buat daftar tugas, atur prioritas, dan capai tujuan Anda dengan lebih efisien.
+      </p>
+      @if(auth.isAuthenticated)
+        <a
+          href="{{ route('todos.index') }}"
+          class="inline-block bg-yellow-500 hover:bg-yellow-600 text-white font-bold px-6 py-3 rounded-lg shadow-md transition-colors flex items-center"
+        >
+          <i class="fas fa-tasks mr-2"></i>Lihat Tugas Saya
+        </a>
+      @else
+        <a
+          href="{{ route('auth.register.show') }}"
+          class="inline-block bg-yellow-500 hover:bg-yellow-600 text-white font-bold px-6 py-3 rounded-lg shadow-md transition-colors flex items-center"
+        >
+          <i class="fas fa-user-plus mr-2"></i>Daftar Sekarang
+        </a>
+      @endif
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-center mb-8 text-gray-800">
+        Mengapa Memilih TodoApp?
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div
+          class="bg-white p-6 shadow rounded-lg hover:shadow-xl transition-shadow border-t-4 border-blue-500"
+        >
+          <div class="text-blue-500 text-4xl mb-4">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-gray-800">
+            Mudah Digunakan
+          </h3>
+          <p class="text-gray-600">
+            Antarmuka intuitif yang memudahkan Anda menambahkan, mengedit, dan menandai tugas sebagai selesai.
+          </p>
+        </div>
+        <div
+          class="bg-white p-6 shadow rounded-lg hover:shadow-xl transition-shadow border-t-4 border-green-500"
+        >
+          <div class="text-green-500 text-4xl mb-4">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-gray-800">
+            Cepat dan Efisien
+          </h3>
+          <p class="text-gray-600">
+            Dibangun dengan teknologi modern untuk memastikan pengalaman yang cepat dan responsif.
+          </p>
+        </div>
+        <div
+          class="bg-white p-6 shadow rounded-lg hover:shadow-xl transition-shadow border-t-4 border-purple-500"
+        >
+          <div class="text-purple-500 text-4xl mb-4">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-gray-800">
+            Responsif
+          </h3>
+          <p class="text-gray-600">
+            Akses daftar tugas Anda dari perangkat apa pun, kapan saja, di mana saja.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-gray-100 p-8 rounded-lg mb-8">
+      <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">
+        Cara Kerja TodoApp
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="flex flex-col items-center text-center">
+          <div class="bg-blue-100 text-blue-600 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+            <span class="text-2xl font-bold">1</span>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">
+            Buat Tugas
+          </h3>
+          <p class="text-gray-600">
+            Tambahkan tugas yang perlu Anda selesaikan dengan mudah
+          </p>
+        </div>
+        <div class="flex flex-col items-center text-center">
+          <div class="bg-blue-100 text-blue-600 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+            <span class="text-2xl font-bold">2</span>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">
+            Kelola
+          </h3>
+          <p class="text-gray-600">
+            Atur prioritas dan kategori tugas Anda
+          </p>
+        </div>
+        <div class="flex flex-col items-center text-center">
+          <div class="bg-blue-100 text-blue-600 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+            <span class="text-2xl font-bold">3</span>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">
+            Selesaikan
+          </h3>
+          <p class="text-gray-600">
+            Tandai tugas sebagai selesai dan raih produktivitas
+          </p>
+        </div>
+      </div>
+    </section>
+  @endslot
+@endcomponent
